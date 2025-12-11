@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Snvv nghen</title>
+</head>
+<body onload="docReady()">
+<h1>Press Arrow Key to move Jerry</h1> <br>
+<img src=photo/jerry.jpg alt="Jerry" id="jerry" style="width: 300px; height: 300px; position: absolute; top: 100px; left: 30px;"> <br>
+<script>
+    let imgObj = null
+    imgObj = document.getElementById('jerry');
+
+    function arrowUp() {
+        imgObj.style.top = parseInt(imgObj.style.top) - 10 + 'px';
+    }
+    function arrowDown() {
+        imgObj.style.top = parseInt(imgObj.style.top) + 10 + 'px';
+    }
+    function arrowLeft() {
+        imgObj.style.left = parseInt(imgObj.style.left) - 10 + 'px';
+    }
+    function arrowRight() {
+        imgObj.style.left = parseInt(imgObj.style.left) + 10 + 'px';
+    }
+    function moveImage(evt) {
+        switch (evt.keyCode) {
+            case 38:
+                arrowUp();
+                break;
+            case 40:
+                arrowDown();
+                break;
+            case 37:
+                arrowLeft();
+                break;
+            case 39:
+                arrowRight();
+        }
+    }
+    function docReady() {
+        document.addEventListener("keydown", moveImage);
+    }
+</script>
+</body>
+</html>
